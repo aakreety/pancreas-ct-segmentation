@@ -1,5 +1,13 @@
 # Pancreas Segmentation on 3D CT Scans
 
+[![tests](https://github.com/aakreety/pancreas-ct-segmentation/actions/workflows/tests.yml/badge.svg)](https://github.com/aakreety/pancreas-ct-segmentation/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.11-blue)
+![PyTorch](https://img.shields.io/badge/PyTorch-MONAI-EE4C2C)
+![Task](https://img.shields.io/badge/task-3D%20segmentation-green)
+
+![Test prediction](docs/test_prediction.png)
+*A held-out test case: input CT slice, ground-truth pancreas mask and the Attention U-Net prediction.*
+
 3D segmentation of the pancreas in abdominal CT volumes using **Attention U-Net** and **U-Net**
 (PyTorch + MONAI). The pancreas is a small, low-contrast organ, so it is one of the harder
 targets in medical image segmentation.
@@ -18,6 +26,14 @@ What changed between the two runs:
 - strided downsampling (stride 2) for a larger receptive field
 - a separate validation set for checkpoint selection, with the test set used only once at the end
 - a higher learning rate (1e-4 → 2e-4)
+
+Training curves for experiment 02:
+
+![Training curves](docs/training_curves.png)
+
+The model only starts learning after about 30 epochs, because the pancreas is a very small part
+of each volume. Train Dice keeps rising to about 0.85 while validation levels off around 0.55,
+so the next improvement should target overfitting, for example with augmentation or more data.
 
 ## Dataset
 
